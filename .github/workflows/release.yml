@@ -1,0 +1,14 @@
+name: release
+on:
+  push:
+    branches: [main]
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
